@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,6 +28,7 @@ public class PistolShoot : MonoBehaviour
 
     
     public PlayerRes _playerRes;
+    public Ammo _ammo;
 
     private bool _isShooting;
     private float _nextFireTime;
@@ -49,7 +51,14 @@ public class PistolShoot : MonoBehaviour
         {
             TryShoot();
         }
+        if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            _ammo.ReloadAmmo();
+        }
     }
+
+    
+
 
     private void TryShoot()
     {

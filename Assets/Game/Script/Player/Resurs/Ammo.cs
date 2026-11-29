@@ -21,14 +21,12 @@ public class Ammo : MonoBehaviour
     }
     public void ReloadAmmo()
     {
+        if (_playerRes.ammo < 1) return;
         _playerRes.bullet = 15;
         _playerRes.ammo -= 1;
 
         ui_Ammo.text = Convert.ToString(_playerRes.ammo);
     }
 
-    public void BulletCost()
-    {
-        _playerRes.bullet -= 1;
-    }
+    
 }
