@@ -35,7 +35,7 @@ public class EnemyShooter : MonoBehaviour
         if (agent == null || player == null || weaponPivot == null ||
             muzzle == null || projectilePrefab == null)
         {
-            Debug.LogError("EnemyShooter: проверь NavMeshAgent и ссылки в Inspector.", this);
+            
             enabled = false;
             return;
         }
