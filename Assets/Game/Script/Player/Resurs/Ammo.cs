@@ -26,4 +26,9 @@ public class Ammo : MonoBehaviour
 
         ui_Ammo.text = Convert.ToString(_playerRes.ammo);
     }
+
+    public void BulletCost()
+    {
+        _playerRes.bullet -= 1;
+    }
 }

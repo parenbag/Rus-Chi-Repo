@@ -5,12 +5,11 @@ using UnityEngine.InputSystem;
 public class PistolShoot : MonoBehaviour
 {
     [Header("“очка вылета луча")]
-    [Tooltip("ќбъект, из которого будет вылетать луч (дуло пистолета)")]
     [SerializeField] private Transform muzzlePoint;
 
     [Header("ѕараметры стрельбы")]
     [SerializeField] private float range = 100f;
-    [SerializeField] private float damage = 10f;
+    [SerializeField] private int damage = 60;
     [SerializeField] private LayerMask hitMask = ~0; // все слои по умолчанию
 
     [Header("«адержка / анимаци€")]
@@ -20,10 +19,14 @@ public class PistolShoot : MonoBehaviour
     [SerializeField] private float fireRate = 0.3f;
 
     [Header("Input")]
-    [SerializeField] private InputActionReference shootAction; // перетащи сюда Shoot из Input Actions
+    [SerializeField] private InputActionReference shootAction; 
 
     [Header("—сылки")]
     [SerializeField] private Animator animator;
+
+
+    
+    public PlayerRes _playerRes;
 
     private bool _isShooting;
     private float _nextFireTime;
@@ -42,7 +45,6 @@ public class PistolShoot : MonoBehaviour
     {
         if (shootAction == null) return;
 
-        // WasPressedThisFrame Ч реагируем на нажатие, а не на удержание
         if (shootAction.action.WasPressedThisFrame())
         {
             TryShoot();
@@ -53,6 +55,8 @@ public class PistolShoot : MonoBehaviour
     {
         if (_isShooting) return;
         if (Time.time < _nextFireTime) return;
+        if (_playerRes.bullet == 0) return;
+
 
         StartCoroutine(ShootRoutine());
     }
@@ -62,14 +66,13 @@ public class PistolShoot : MonoBehaviour
         _isShooting = true;
         _nextFireTime = Time.time + fireRate;
 
-        // 1. ѕроигрываем анимацию (например, "Recoil" / "Shoot")
+        // 1 анимацию 
         if (animator != null)
             animator.SetTrigger("Shoot");
 
-        // 2. ∆дЄм задержку Ч в этот момент видна анимаци€
+        // 2 ∆дЄм задержку Ч в этот момент видна анимаци€
         yield return new WaitForSeconds(shootDelay);
 
-        // 3. —обственно выстрел Ч луч из muzzlePoint
         FireRay();
 
         _isShooting = false;
@@ -90,12 +93,14 @@ public class PistolShoot : MonoBehaviour
         {
             Debug.DrawLine(origin, hit.point, Color.red, 1f);
 
-            /* ”рон / эффект
-            if (hit.collider.TryGetComponent<IDamageable>(out var target))
+             
+            if (hit.collider.TryGetComponent<Enemy>(out var target))
             {
                 target.TakeDamage(damage);
+                _playerRes.bullet -= 1;
+
             }
-            */
+            
         }
         else
         {
