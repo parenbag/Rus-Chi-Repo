@@ -7,6 +7,8 @@ using static UnityEngine.Rendering.DebugUI;
 
 public class Oxi : MonoBehaviour
 {
+    public OXRlocate _oXRlocate;
+
     public PlayerRes _playerRes;
     public Scrollbar scrOxi;
 
@@ -19,7 +21,7 @@ public class Oxi : MonoBehaviour
     
     void Update()
     {
-        if (Keyboard.current.spaceKey.isPressed && _playerRes.oxi < 1)
+        if (Keyboard.current.spaceKey.isPressed && _playerRes.oxi < 1 && _oXRlocate.enter)
         {
             _playerRes.oxi += 0.7f * Time.deltaTime;
             scrOxi.size = Mathf.Clamp01(_playerRes.oxi);

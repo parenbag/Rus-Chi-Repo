@@ -15,7 +15,9 @@ public class EnemyShooter : MonoBehaviour
     [Min(0.1f)] public float projectileSpeed = 30f;
 
     private static readonly int IsShooting = Animator.StringToHash("IsShooting");
-    private Animator animator;
+
+    
+    [SerializeField] private Animator animator;
     private NavMeshAgent agent;
     private float nextPathUpdate;
 
@@ -47,7 +49,7 @@ public class EnemyShooter : MonoBehaviour
     {
         if (!AgentReady)
         {
-            animator.SetBool(IsShooting, false);
+            animator.SetTrigger("Shoot");
             return;
         }
 

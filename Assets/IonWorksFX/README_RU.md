@@ -1,6 +1,6 @@
 # IonWorks FX
 
-Пять префабов для Unity 6.3 и Universal Render Pipeline (URP 17.3). Масштаб — 1 единица Unity на метр. Эффекты используют встроенный Particle System. Все текстуры, материалы и сетки молний входят в комплект.
+Пять префабов для Unity 6.3 и High Definition Render Pipeline (HDRP 17.3). Масштаб — 1 единица Unity на метр. Эффекты используют встроенный Particle System. Все текстуры, материалы и сетки молний входят в комплект.
 
 | Префаб | Как использовать |
 | --- | --- |
@@ -32,6 +32,6 @@ trailFx.GetComponent<ParticleSystem>().Stop(true, ParticleSystemStopBehavior.Sto
 Destroy(trailFx, 1f);
 ~~~
 
-## Перенос в другой проект
+## Перенос в другой проект HDRP
 
-В другом проекте с URP выбери Assets → Import Package → Custom Package и открой IonWorksFX.unitypackage. В Project префабы находятся в Assets/IonWorksFX/Prefabs. Для ручного переноса копируй папку IonWorksFX целиком вместе с файлами .meta.
+Скопируй папки из Assets архива вместе с .meta в Assets целевого проекта. Пошаговая инструкция находится в файле ИНСТРУКЦИЯ.txt в корне ZIP.
